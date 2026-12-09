@@ -1,0 +1,30 @@
+appId: com.tixdesk.app
+name: "TC-MOB-005 Validasi lampiran melebihi batas ukuran (5MB)"
+---
+# Precondition: jalankan `python scripts/seed.py --assets-only --push-assets` agar oversize-6mb.pdf ada di /sdcard/Download/
+- runFlow:
+    file: flows/login-kiw.yaml
+- tapOn:
+    point: "50%,91%"
+- waitForAnimationToEnd
+- tapOn:
+    text: "Start New"
+    optional: true
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: "Add Document/Attachment"
+    direction: DOWN
+- assertVisible: ".*max 5MB"
+- tapOn: "Add Document/Attachment"
+- waitForAnimationToEnd
+- tapOn: "Choose Document"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: ".*oversize-6mb.*"
+    direction: DOWN
+    timeout: 20000
+- tapOn: ".*oversize-6mb.*"
+- extendedWaitUntil:
+    visible: ".*Maximum 5MB.*"
+    timeout: 20000
+- takeScreenshot: evidence/tc005-oversize-attachment

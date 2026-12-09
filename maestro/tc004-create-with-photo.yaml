@@ -1,0 +1,47 @@
+appId: com.tixdesk.app
+name: "TC-MOB-004 Create ticket dengan lampiran foto/dokumen"
+---
+# Precondition: jalankan `python scripts/seed.py --push-assets` agar sample.jpg tersedia di Download
+- runFlow:
+    file: flows/login-kiw.yaml
+# Tap FAB "+" di tengah bottom bar
+- tapOn:
+    point: "50%,91%"
+- waitForAnimationToEnd
+- tapOn:
+    text: "Start New"
+    optional: true
+- waitForAnimationToEnd
+- tapOn: "e.g. Cannot log in to ERP"
+- inputText: "QA TC004 Auto Ticket"
+- hideKeyboard
+- tapOn: "Select issue category"
+- waitForAnimationToEnd
+- tapOn: "Software / ERP"
+- waitForAnimationToEnd
+- tapOn: "Select ticket priority"
+- waitForAnimationToEnd
+- tapOn: "Medium"
+- waitForAnimationToEnd
+- tapOn: "Describe the issue.*"
+- inputText: "Tiket uji otomatis TC-MOB-004 dengan lampiran."
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Add Document/Attachment"
+    direction: DOWN
+- tapOn: "Add Document/Attachment"
+- waitForAnimationToEnd
+- assertVisible: "Choose from Gallery"
+- assertVisible: "Choose Document"
+- tapOn: "Choose from Gallery"
+- waitForAnimationToEnd
+# Pilih file pertama yang muncul di picker perangkat (atau sesuaikan nama file sample.jpg)
+- tapOn:
+    text: ".*sample.*"
+    optional: true
+- waitForAnimationToEnd
+- tapOn: "Create Ticket"
+- extendedWaitUntil:
+    visible: "(Ticket Dashboard|Ticket created successfully.*)"
+    timeout: 45000
+- takeScreenshot: evidence/tc004-create-ticket

@@ -1,0 +1,18 @@
+appId: com.tixdesk.app
+env:
+  TICKET_QUERY: "QA SEED AUTO TICKET 8"
+---
+# Buka tiket dari dashboard/list lewat View all atau scroll langsung
+- tapOn:
+    text: "View all"
+    optional: true
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: ${TICKET_QUERY}
+    direction: DOWN
+    timeout: 30000
+- tapOn: ${TICKET_QUERY}
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Conversation.*Tab 1 of 2"
+    timeout: 25000

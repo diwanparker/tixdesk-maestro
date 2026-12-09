@@ -1,0 +1,15 @@
+# Hasil eksekusi & screenshot lokal
+maestro/evidence/
+.maestro/
+*.log
+
+# State koneksi ADB & hasil seed lokal
+.adb-last-ip
+docs/seed-result.json
+
+# File uji berukuran besar (di-generate lokal lewat scripts/seed.py --gen-oversize)
+assets/oversize-6mb.pdf
+
+# Python cache
+__pycache__/
+*.pyc

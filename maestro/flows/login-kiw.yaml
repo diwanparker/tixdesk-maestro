@@ -1,0 +1,27 @@
+appId: com.tixdesk.app
+env:
+  ENDUSER_EMAIL: "kiw@gmail.com"
+  ENDUSER_PASSWORD: "kiw12345"
+---
+# Pastikan sesi EndUser aktif. Logout dulu bila sedang login di akun/dashboard lain.
+- runFlow:
+    when:
+      visible: "(Ticket Dashboard|Agent Console|Lead Agent Console)"
+    file: logout.yaml
+- runFlow:
+    when:
+      visible: "SIGN IN"
+    commands:
+      - tapOn: "SIGN IN"
+      - extendedWaitUntil:
+          visible: "Email"
+          timeout: 20000
+      - tapOn: "Email"
+      - inputText: ${ENDUSER_EMAIL}
+      - tapOn: "Password"
+      - inputText: ${ENDUSER_PASSWORD}
+      - hideKeyboard
+      - tapOn: "SIGN IN"
+      - extendedWaitUntil:
+          visible: "Ticket Dashboard"
+          timeout: 60000

@@ -1,0 +1,46 @@
+appId: com.tixdesk.app
+name: "TC-MOB-006 Create ticket offline & draft auto-save"
+---
+- runFlow:
+    file: flows/login-kiw.yaml
+- tapOn:
+    point: "50%,91%"
+- waitForAnimationToEnd
+- tapOn:
+    text: "Start New"
+    optional: true
+- waitForAnimationToEnd
+- tapOn: "e.g. Cannot log in to ERP"
+- inputText: "Offline draft ticket TC006"
+- hideKeyboard
+- tapOn: "Select issue category"
+- waitForAnimationToEnd
+- tapOn: "Software / ERP"
+- waitForAnimationToEnd
+- tapOn: "Select ticket priority"
+- waitForAnimationToEnd
+- tapOn: "Medium"
+- waitForAnimationToEnd
+- tapOn: "Describe the issue.*"
+- inputText: "Draft tersimpan lokal saat mode pesawat aktif."
+- hideKeyboard
+# Aktifkan mode pesawat lalu coba submit
+- toggleAirplaneMode
+- waitForAnimationToEnd
+- tapOn: "Create Ticket"
+- waitForAnimationToEnd
+- takeScreenshot: evidence/tc006-offline-submit
+# Matikan lagi mode pesawat agar perangkat kembali online
+- toggleAirplaneMode
+- waitForAnimationToEnd
+# Tutup & buka ulang form untuk verifikasi dialog Saved Draft
+- back
+- waitForAnimationToEnd
+- tapOn:
+    point: "50%,91%"
+- extendedWaitUntil:
+    visible: "Saved Draft"
+    timeout: 15000
+- assertVisible: "Continue Draft"
+- takeScreenshot: evidence/tc006-saved-draft
+- tapOn: "Start New"

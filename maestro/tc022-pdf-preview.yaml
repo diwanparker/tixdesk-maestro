@@ -1,0 +1,21 @@
+appId: com.tixdesk.app
+name: "TC-MOB-022 Preview/unduh lampiran PDF pada tiket"
+env:
+  TICKET_QUERY: "QA TIKET WITH PDF ATTACHMENT"
+---
+# Precondition: jalankan `python scripts/seed.py` agar tiket dengan lampiran sample.pdf tersedia
+- runFlow:
+    file: flows/login-kiw.yaml
+- runFlow:
+    file: flows/open-ticket.yaml
+    env:
+      TICKET_QUERY: ${TICKET_QUERY}
+- tapOn: "Details.*Tab 2 of 2"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: "Attachments"
+    direction: DOWN
+- assertVisible: ".*sample\\.pdf.*"
+- tapOn: ".*sample\\.pdf.*"
+- waitForAnimationToEnd
+- takeScreenshot: evidence/tc022-pdf-preview

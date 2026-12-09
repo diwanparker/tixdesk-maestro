@@ -1,0 +1,23 @@
+appId: com.tixdesk.app
+name: "TC-MOB-019 Agent kirim Internal Note dengan badge"
+env:
+  TICKET_QUERY: "QA SEED AUTO TICKET 8"
+  NOTE_TEXT: "Catatan internal rahasia agent (TC019)"
+---
+# Precondition: tiket aktif (Open/In Progress) di queue agent@gmail.com
+- runFlow:
+    file: flows/login-agent.yaml
+- runFlow:
+    file: flows/open-ticket.yaml
+    env:
+      TICKET_QUERY: ${TICKET_QUERY}
+- tapOn: "Catatan Internal"
+- waitForAnimationToEnd
+- tapOn: "Write a reply..."
+- inputText: ${NOTE_TEXT}
+- tapOn: "Send message"
+- extendedWaitUntil:
+    visible: ${NOTE_TEXT}
+    timeout: 25000
+- assertVisible: "Catatan Internal"
+- takeScreenshot: evidence/tc019-internal-note

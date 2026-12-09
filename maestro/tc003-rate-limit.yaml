@@ -1,0 +1,33 @@
+appId: com.tixdesk.app
+name: "TC-MOB-003 Rate limiter login (HTTP 429)"
+env:
+  TEST_EMAIL: "kiw@gmail.com"
+  WRONG_PASSWORD: "wrongpassword123"
+---
+# Precondition: jalankan 6x percobaan login gagal beruntun untuk memicu HTTP 429
+- runFlow:
+    when:
+      visible: "(Ticket Dashboard|Agent Console|Lead Agent Console)"
+    file: flows/logout.yaml
+- runFlow:
+    when:
+      visible: "SIGN IN"
+    commands:
+      - tapOn: "SIGN IN"
+      - extendedWaitUntil:
+          visible: "Email"
+          timeout: 20000
+- tapOn: "Email"
+- inputText: ${TEST_EMAIL}
+- tapOn: "Password"
+- inputText: ${WRONG_PASSWORD}
+- hideKeyboard
+- repeat:
+    times: 6
+    commands:
+      - tapOn: "SIGN IN"
+      - waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: ".*Terlalu banyak percobaan.*"
+    timeout: 30000
+- takeScreenshot: evidence/tc003-rate-limit

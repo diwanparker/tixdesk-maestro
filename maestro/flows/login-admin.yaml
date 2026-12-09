@@ -1,0 +1,27 @@
+appId: com.tixdesk.app
+env:
+  ADMIN_EMAIL: "admin@gmail.com"
+  ADMIN_PASSWORD: "admin12345"
+---
+# Pastikan sesi Admin aktif. Logout dulu bila perlu, lalu login.
+- runFlow:
+    when:
+      visible: "(Ticket Dashboard|Agent Console|Lead Agent Console)"
+    file: logout.yaml
+- runFlow:
+    when:
+      visible: "SIGN IN"
+    commands:
+      - tapOn: "SIGN IN"
+      - extendedWaitUntil:
+          visible: "Email"
+          timeout: 20000
+      - tapOn: "Email"
+      - inputText: ${ADMIN_EMAIL}
+      - tapOn: "Password"
+      - inputText: ${ADMIN_PASSWORD}
+      - hideKeyboard
+      - tapOn: "SIGN IN"
+      - extendedWaitUntil:
+          visible: "Ticket Queue"
+          timeout: 60000

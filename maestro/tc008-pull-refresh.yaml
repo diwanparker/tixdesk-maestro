@@ -1,0 +1,12 @@
+appId: com.tixdesk.app
+name: "TC-MOB-008 Pull-to-refresh daftar tiket"
+---
+- runFlow:
+    file: flows/login-kiw.yaml
+- swipe:
+    start: "50%,35%"
+    end: "50%,80%"
+    duration: 600
+- waitForAnimationToEnd
+- assertVisible: "Ticket Dashboard"
+- takeScreenshot: evidence/tc008-pull-refresh

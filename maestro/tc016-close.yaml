@@ -1,0 +1,32 @@
+appId: com.tixdesk.app
+name: "TC-MOB-016 Client close tiket Resolved -> Closed + CSAT"
+env:
+  TICKET_QUERY: "QA SEED AUTO TICKET 8"
+---
+# Precondition: tiket berstatus Resolved
+- runFlow:
+    file: flows/login-kiw.yaml
+- runFlow:
+    file: flows/open-ticket.yaml
+    env:
+      TICKET_QUERY: ${TICKET_QUERY}
+- assertVisible: "Ticket Resolved"
+- tapOn: "Close Ticket"
+- extendedWaitUntil:
+    visible: "Bagaimana penilaian Anda terhadap penanganan tiket ini?"
+    timeout: 20000
+# Tap bintang overall ke-5 (posisi horizontal tengah-kanan di bawah judul CSAT)
+- tapOn:
+    point: "66%,40%"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: "Kirim Penilaian & Selesaikan"
+    direction: DOWN
+- tapOn: "Kirim Penilaian & Selesaikan"
+- extendedWaitUntil:
+    visible: ".*permanently closed.*"
+    timeout: 30000
+- tapOn: "Details.*Tab 2 of 2"
+- waitForAnimationToEnd
+- assertVisible: "STATUS: CLOSED"
+- takeScreenshot: evidence/tc016-close

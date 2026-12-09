@@ -1,0 +1,7 @@
+appId: com.tixdesk.app
+name: "TC-MOB-001 Login Admin routing"
+---
+- runFlow:
+    file: flows/login-admin.yaml
+- assertVisible: "Ticket Queue"
+- takeScreenshot: evidence/tc001-admin

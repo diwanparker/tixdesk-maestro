@@ -1,0 +1,16 @@
+appId: com.tixdesk.app
+name: "TC-MOB-007 Infinite scroll / pagination daftar tiket"
+---
+# Precondition: akun kiw@gmail.com memiliki >= 11 tiket (jalankan `python scripts/seed.py`)
+- runFlow:
+    file: flows/login-kiw.yaml
+- tapOn: "View all"
+- extendedWaitUntil:
+    visible: "Search tickets.*"
+    timeout: 25000
+- scrollUntilVisible:
+    element: "QA SEED AUTO TICKET 1"
+    direction: DOWN
+    timeout: 40000
+- assertVisible: "QA SEED AUTO TICKET 1"
+- takeScreenshot: evidence/tc007-pagination

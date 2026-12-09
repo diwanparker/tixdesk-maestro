@@ -1,0 +1,30 @@
+appId: com.tixdesk.app
+name: "TC-MOB-002 Disabled agent login rejection"
+env:
+  DISABLED_EMAIL: "agenttest@gmail.com"
+  DISABLED_PASSWORD: "agent12345"
+---
+# Precondition: akun agenttest@gmail.com dinonaktifkan dari Admin / API
+- runFlow:
+    when:
+      visible: "(Ticket Dashboard|Agent Console|Lead Agent Console)"
+    file: flows/logout.yaml
+- runFlow:
+    when:
+      visible: "SIGN IN"
+    commands:
+      - tapOn: "SIGN IN"
+      - extendedWaitUntil:
+          visible: "Email"
+          timeout: 20000
+- tapOn: "Email"
+- inputText: ${DISABLED_EMAIL}
+- tapOn: "Password"
+- inputText: ${DISABLED_PASSWORD}
+- hideKeyboard
+- tapOn: "SIGN IN"
+- extendedWaitUntil:
+    visible: ".*dinonaktifkan.*"
+    timeout: 30000
+- assertVisible: "SIGN IN"
+- takeScreenshot: evidence/tc002-disabled-agent

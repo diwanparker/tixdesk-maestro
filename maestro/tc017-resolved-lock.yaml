@@ -1,0 +1,14 @@
+appId: com.tixdesk.app
+name: "TC-MOB-017 Chat terkunci pada status Resolved (agent view)"
+env:
+  TICKET_QUERY: "QA SEED AUTO TICKET 7"
+---
+- runFlow:
+    file: flows/login-agent.yaml
+- runFlow:
+    file: flows/open-ticket.yaml
+    env:
+      TICKET_QUERY: ${TICKET_QUERY}
+- assertVisible: "This ticket is Resolved and can only be reopened by the Client if their issue is not yet resolved."
+- assertNotVisible: "Write a reply..."
+- takeScreenshot: evidence/tc017-resolved-lock

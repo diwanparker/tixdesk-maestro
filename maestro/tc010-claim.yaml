@@ -1,0 +1,25 @@
+appId: com.tixdesk.app
+name: "TC-MOB-010 Agent claim Open ticket -> In Progress"
+env:
+  TICKET_QUERY: "QA SEED AUTO TICKET 8"
+---
+- runFlow:
+    file: flows/login-agent.yaml
+- runFlow:
+    file: flows/open-ticket.yaml
+    env:
+      TICKET_QUERY: ${TICKET_QUERY}
+- tapOn: "Details.*Tab 2 of 2"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: "Take & Process Ticket.*"
+    direction: DOWN
+- tapOn: "Take & Process Ticket.*"
+- extendedWaitUntil:
+    visible: "Yes, Process"
+    timeout: 20000
+- tapOn: "Yes, Process"
+- extendedWaitUntil:
+    visible: "STATUS: IN PROGRESS"
+    timeout: 30000
+- takeScreenshot: evidence/tc010-claim

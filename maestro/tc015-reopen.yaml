@@ -1,0 +1,25 @@
+appId: com.tixdesk.app
+name: "TC-MOB-015 Client reopen tiket Resolved -> In Progress"
+env:
+  TICKET_QUERY: "QA SEED AUTO TICKET 8"
+---
+# Precondition: tiket berstatus Resolved (hasil TC-MOB-014)
+- runFlow:
+    file: flows/login-kiw.yaml
+- runFlow:
+    file: flows/open-ticket.yaml
+    env:
+      TICKET_QUERY: ${TICKET_QUERY}
+- assertVisible: "Ticket Resolved"
+- tapOn: "Reopen Ticket"
+- extendedWaitUntil:
+    visible: "Yes, Request"
+    timeout: 20000
+- tapOn: "Yes, Request"
+- extendedWaitUntil:
+    visible: "Write a reply..."
+    timeout: 30000
+- tapOn: "Details.*Tab 2 of 2"
+- waitForAnimationToEnd
+- assertVisible: "STATUS: IN PROGRESS"
+- takeScreenshot: evidence/tc015-reopen

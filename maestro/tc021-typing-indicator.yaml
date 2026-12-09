@@ -1,0 +1,19 @@
+appId: com.tixdesk.app
+name: "TC-MOB-021 Typing indicator real-time (2 perangkat)"
+tags:
+  - multi-device
+env:
+  TICKET_QUERY: "QA SEED AUTO TICKET 8"
+---
+# Memerlukan 2 perangkat / emulator (Device A = Agent mengetik, Device B = Client melihat indikator).
+# Jalankan flow ini pada perangkat penerima (Client) saat perangkat pengirim (Agent) mengetik di tiket yang sama.
+- runFlow:
+    file: flows/login-kiw.yaml
+- runFlow:
+    file: flows/open-ticket.yaml
+    env:
+      TICKET_QUERY: ${TICKET_QUERY}
+- extendedWaitUntil:
+    visible: ".*is typing.*"
+    timeout: 30000
+- takeScreenshot: evidence/tc021-typing-indicator

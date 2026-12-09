@@ -1,0 +1,10 @@
+appId: com.tixdesk.app
+name: "TC-MOB-009 Isolasi antrean divisi (agent divisi lain)"
+env:
+  IT_TICKET: "QA SEED AUTO TICKET 9"
+---
+- runFlow:
+    file: flows/login-agent-network.yaml
+- assertNotVisible: ${IT_TICKET}
+- assertNotVisible: "QA SEED AUTO TICKET 1"
+- takeScreenshot: evidence/tc009-division-isolation

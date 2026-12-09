@@ -1,0 +1,27 @@
+appId: com.tixdesk.app
+env:
+  AGENT_NETWORK_EMAIL: "agent.network@gmail.com"
+  AGENT_NETWORK_PASSWORD: "agent12345"
+---
+# Pastikan sesi Agent divisi Network Support aktif. Logout dulu bila perlu, lalu login.
+- runFlow:
+    when:
+      visible: "(Ticket Dashboard|Agent Console|Lead Agent Console)"
+    file: logout.yaml
+- runFlow:
+    when:
+      visible: "SIGN IN"
+    commands:
+      - tapOn: "SIGN IN"
+      - extendedWaitUntil:
+          visible: "Email"
+          timeout: 20000
+      - tapOn: "Email"
+      - inputText: ${AGENT_NETWORK_EMAIL}
+      - tapOn: "Password"
+      - inputText: ${AGENT_NETWORK_PASSWORD}
+      - hideKeyboard
+      - tapOn: "SIGN IN"
+      - extendedWaitUntil:
+          visible: "Ticket Queue"
+          timeout: 60000

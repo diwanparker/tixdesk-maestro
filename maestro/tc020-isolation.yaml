@@ -1,0 +1,16 @@
+appId: com.tixdesk.app
+name: "TC-MOB-020 Isolasi Internal Note dari sisi Client"
+env:
+  TICKET_QUERY: "QA SEED AUTO TICKET 8"
+  NOTE_TEXT: "Catatan internal rahasia agent (TC019)"
+---
+# Precondition: TC-MOB-019 baru saja dijalankan pada tiket yang sama
+- runFlow:
+    file: flows/login-kiw.yaml
+- runFlow:
+    file: flows/open-ticket.yaml
+    env:
+      TICKET_QUERY: ${TICKET_QUERY}
+- waitForAnimationToEnd
+- assertNotVisible: ${NOTE_TEXT}
+- takeScreenshot: evidence/tc020-isolation

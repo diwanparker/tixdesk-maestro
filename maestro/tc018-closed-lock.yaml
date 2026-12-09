@@ -1,0 +1,14 @@
+appId: com.tixdesk.app
+name: "TC-MOB-018 Chat terkunci permanen pada status Closed"
+env:
+  TICKET_QUERY: "QA SEED AUTO TICKET 7"
+---
+- runFlow:
+    file: flows/login-kiw.yaml
+- runFlow:
+    file: flows/open-ticket.yaml
+    env:
+      TICKET_QUERY: ${TICKET_QUERY}
+- assertVisible: "This ticket has been permanently closed. Conversation is archived and no further replies are accepted."
+- assertNotVisible: "Write a reply..."
+- takeScreenshot: evidence/tc018-closed-lock

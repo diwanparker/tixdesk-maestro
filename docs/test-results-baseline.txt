@@ -1,0 +1,20 @@
+# Baseline Hasil Eksekusi Test Case Mobile (TC-MOB-001 s/d TC-MOB-024)
+# Perangkat: Xiaomi M2007J20CG, Android 12 (API 31), 1080x2400
+# Tanggal baseline: 2026-11-01 s/d 2026-11-03
+# Metode: Maestro CLI / MCP sebagai single UI controller
+
+## Status Baseline
+- TC-MOB-001 (Login EndUser vs Admin routing): PASS
+- TC-MOB-002 (Disabled agent login rejection): PASS
+- TC-MOB-004 (Create ticket + attachment picker): Parsial
+  - UI menampilkan batas "PNG, JPG, PDF, DOCX, XLSX — max 5MB" (dokumen QA lama menyebut 10MB).
+  - BUG-007: pada TicketAttachmentPicker tidak ada opsi ambil foto langsung dari kamera (hanya Gallery & Document; opsi Camera hanya ada di TicketComposer chat).
+- TC-MOB-009 (Division queue isolation): PASS (verifikasi agent.network@gmail.com terisolasi dari antrean IT Support).
+- TC-MOB-010 (Agent claim Open -> In Progress): PASS
+- TC-MOB-017 (Chat locked on Resolved - agent view): Terverifikasi (banner tampil, composer tersembunyi).
+- TC-MOB-021 (Typing indicator real-time): Blocked pada pengujian 1 perangkat (memerlukan 2 perangkat / emulator).
+
+## Catatan Teknis Selector Maestro
+1. Matcher teks Maestro memakai regex full-string (`Search tickets.*`, `Take & Process Ticket.*`, `Details.*Tab 2 of 2`).
+2. Badge status di `TicketDetailCard` dirender uppercase: `STATUS: IN PROGRESS`, `STATUS: PENDING`, `STATUS: RESOLVED`, `STATUS: CLOSED`.
+3. Pencarian di `TicketsListPage` cocok terhadap judul tiket maupun `tixId`.

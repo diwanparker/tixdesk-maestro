@@ -1,0 +1,31 @@
+appId: com.tixdesk.app
+name: "TC-MOB-011 Agent pause In Progress ticket ke Pending"
+env:
+  TICKET_QUERY: "QA SEED AUTO TICKET 8"
+---
+# Precondition: tiket berstatus In Progress & sudah di-claim oleh agent@gmail.com
+- runFlow:
+    file: flows/login-agent.yaml
+- runFlow:
+    file: flows/open-ticket.yaml
+    env:
+      TICKET_QUERY: ${TICKET_QUERY}
+# Kirim balasan publik agent dulu agar syarat last chat = agent terpenuhi
+- tapOn: "Write a reply..."
+- inputText: "Menunggu konfirmasi user (TC011)"
+- tapOn: "Send message"
+- waitForAnimationToEnd
+- tapOn: "Details.*Tab 2 of 2"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: "Set to Pending"
+    direction: DOWN
+- tapOn: "Set to Pending"
+- extendedWaitUntil:
+    visible: "Yes, Set Pending"
+    timeout: 20000
+- tapOn: "Yes, Set Pending"
+- extendedWaitUntil:
+    visible: "STATUS: PENDING"
+    timeout: 30000
+- takeScreenshot: evidence/tc011-pause

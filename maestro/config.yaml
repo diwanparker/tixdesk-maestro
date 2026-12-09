@@ -1,0 +1,6 @@
+flows:
+  - tc*.yaml
+excludeTags:
+  - multi-device
+executionOrder:
+  continueOnFailure: true

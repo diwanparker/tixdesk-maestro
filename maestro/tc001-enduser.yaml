@@ -1,0 +1,7 @@
+appId: com.tixdesk.app
+name: "TC-MOB-001 Login EndUser routing"
+---
+- runFlow:
+    file: flows/login-kiw.yaml
+- assertVisible: "Ticket Dashboard"
+- takeScreenshot: evidence/tc001-enduser
